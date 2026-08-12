@@ -1,8 +1,10 @@
 import { ProjectView } from "@/components/luxecircle/project-view"
 import { getProjectBySlug, listProjects } from "@/lib/server/projects"
-import { notFound, redirect } from "next/navigation"
+import { notFound } from "next/navigation"
 
 type Props = { params: { slug: string } }
+
+export const dynamic = "force-dynamic"
 
 export async function generateStaticParams() {
   const projects = await listProjects()
@@ -18,7 +20,6 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export default async function ProjectSlugPage({ params }: Props) {
-  if (params.slug === "chapora-river") redirect("/projects/chapora-river")
   const project = await getProjectBySlug(params.slug)
   if (!project) notFound()
   return <ProjectView project={project} />
