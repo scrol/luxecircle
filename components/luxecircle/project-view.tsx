@@ -2,12 +2,15 @@ import { ListingCard } from "@/components/luxecircle/listing-card"
 import { productToListing } from "@/lib/listings"
 import { AiAnalysisDashboard } from "@/components/luxecircle/ai-analysis-dashboard"
 import { InvestorCtaGroup } from "@/components/luxecircle/cta-buttons"
+import { ProjectDetailPanels } from "@/components/luxecircle/project-detail-panels"
 import { Badge } from "@/components/ui/badge"
 import { formatPriceINR, formatPricePerSqFt, type InvestmentProject } from "@/lib/luxecircle-data"
+import { getProjectListingDetail } from "@/lib/project-detail-data"
 import { Check, MapPin } from "lucide-react"
 import Image from "next/image"
 
 export function ProjectView({ project }: { project: InvestmentProject }) {
+  const detail = getProjectListingDetail(project)
   const snapshot = [
     { label: "Entry price", value: formatPricePerSqFt(project.pricePerSqFt) },
     { label: "Market rate", value: `${formatPricePerSqFt(project.marketPricePerSqFt)}+` },
@@ -67,6 +70,7 @@ export function ProjectView({ project }: { project: InvestmentProject }) {
         </div>
       </section>
 
+      <ProjectDetailPanels project={project} detail={detail} />
       <section className="section-pad border-b">
         <div className="container max-w-4xl px-4">
           <h2 className="display-title mb-8">Highlights</h2>
