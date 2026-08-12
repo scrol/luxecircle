@@ -37,7 +37,7 @@
 Browser
   └── Next.js App Router
         ├── Server Components (home, markets, listings, projects)
-        ├── Prisma → SQLite (local) / Postgres (recommended prod)
+        ├── Prisma → Neon Postgres (durable CMS + leads)
         ├── API routes: auth, projects CRUD, contact leads
         └── Middleware: JWT cookie gate on /admin/*
 ```
@@ -95,23 +95,23 @@ See `.env.example`. Critical for production:
 
 | Variable | Role |
 |----------|------|
-| `DATABASE_URL` | `file:./dev.db` locally; **Postgres URL on Vercel** (recommended) |
+| `DATABASE_URL` | Neon Postgres pooled URL (production) |
+| `DATABASE_URL_DIRECT` | Neon direct URL (optional; migrations) |
 | `AUTH_SECRET` | JWT signing secret |
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Seeded admin bootstrap |
 | `NEXT_PUBLIC_SITE_URL` | Canonical URL (`https://luxecircle.in`) |
 | `NEXT_PUBLIC_BRAND_EMAIL` / `WHATSAPP` | Public contact |
 | `SMTP_*` / `LEADS_INBOX` | Optional lead email |
 
-### Production database nuance
+### Production database
 
-SQLite is excellent locally. On Vercel serverless, the filesystem is **not durable** for writes. For production CMS + leads:
+Durable **Neon Postgres** is provisioned and connected via `DATABASE_URL` on Vercel (production + preview).
 
-1. Create a Neon / Vercel Postgres / Supabase Postgres database
-2. Change Prisma `provider` to `postgresql` (or use a dual-env strategy)
-3. Set `DATABASE_URL` to the Postgres connection string
-4. Redeploy (`prisma db push` runs in build)
+- Schema + seed run on deploy (`prisma db push` + seed).
+- **Claim the DB** into a Neon account so it does not expire (claimable DBs last ~72 hours until claimed):  
+  https://neon.new/database/d9f2ba3c-ab83-497e-8aa1-cfe4c74668ae
 
-Until Postgres is attached, the site still serves **seed content** via TypeScript fallback when the DB is unreachable. Admin mutations may fail on read-only SQLite.
+Until claimed, treat the connection as temporary. After claiming, connection strings remain valid under your Neon Free plan.
 
 ---
 
@@ -169,7 +169,8 @@ Local DNS caches may lag up to ~1 hour after changes.
 - [x] Zod validation on auth + contact
 - [x] Security headers (frame deny, nosniff, referrer)
 - [ ] Rotate `ADMIN_PASSWORD` + WhatsApp demo number for real ops
-- [ ] Attach durable Postgres before relying on admin writes in prod
+- [x] Attach durable Postgres (Neon) before relying on admin writes in prod
+- [ ] **Claim** Neon DB to a permanent account (link in §4)
 - [ ] Add rate limiting / captcha on `/api/contact` under load
 - [ ] Connect GitHub → Vercel for auto-deploy
 
