@@ -1,0 +1,49 @@
+import { InvestorCtaGroup } from "@/components/luxecircle/cta-buttons"
+import { Badge } from "@/components/ui/badge"
+import { Card, CardContent } from "@/components/ui/card"
+import { CHAPORA_RIVER, formatPriceINR, getProduct } from "@/lib/luxecircle-data"
+import { ArrowLeft, Check, Percent, ShieldCheck } from "lucide-react"
+import Link from "next/link"
+import { notFound } from "next/navigation"
+
+export function generateStaticParams() {
+  return CHAPORA_RIVER.products.map((p) => ({ product: p.slug }))
+}
+
+export default function ProductPage({ params }: { params: { product: string } }) {
+  const product = getProduct("chapora-river", params.product)
+  if (!product) notFound()
+
+  return (
+    <div>
+      <section className="relative min-h-[50vh] flex items-end overflow-hidden">
+        <img src={product.image} alt={product.name} className="absolute inset-0 object-cover w-full h-full" />
+        <div className="absolute inset-0 bg-black/60" />
+        <div className="container relative z-10 px-4 py-16 text-white">
+          <Link href="/projects/chapora-river" className="inline-flex items-center text-sm text-white/80 hover:text-white mb-6"><ArrowLeft className="w-4 h-4 mr-2" />Back to Chapora River</Link>
+          <Badge className="mb-3 bg-white/20 text-white border-0">{product.type}</Badge>
+          <h1 className="text-3xl font-bold sm:text-4xl mb-2">{product.name}</h1>
+          <p className="text-white/80">{CHAPORA_RIVER.name} · {product.viewType}</p>
+        </div>
+      </section>
+      <section className="py-12 md:py-16">
+        <div className="container px-4 grid gap-12 lg:grid-cols-3 max-w-5xl mx-auto">
+          <div className="lg:col-span-2 space-y-8">
+            <div><h2 className="text-2xl font-bold mb-4">Product Overview</h2><p className="text-muted-foreground">{product.description}</p></div>
+            <div><h2 className="text-2xl font-bold mb-4">Investor Highlights</h2><ul className="space-y-3">{product.highlights.map((h) => (<li key={h} className="flex items-start gap-3"><Check className="w-5 h-5 text-primary shrink-0" />{h}</li>))}</ul></div>
+            <div><h2 className="text-2xl font-bold mb-4">Ideal Investor Profile</h2><div className="flex flex-wrap gap-2">{product.investorProfile.map((p) => (<Badge key={p} variant="secondary">{p}</Badge>))}</div></div>
+          </div>
+          <div className="space-y-6">
+            <Card><CardContent className="p-6 space-y-4">
+              <div><p className="text-xs uppercase text-muted-foreground">Starting Price</p><p className="text-2xl font-bold">{formatPriceINR(product.startingPrice)}</p></div>
+              <div><p className="text-xs uppercase text-muted-foreground flex items-center gap-1"><Percent className="w-3 h-3" />Est. Rental Yield</p><p className="font-semibold">{product.estimatedRentalYield}</p></div>
+              <div><p className="text-xs uppercase text-muted-foreground flex items-center gap-1"><ShieldCheck className="w-3 h-3" />AI Vetting</p><p className="font-semibold">{CHAPORA_RIVER.aiVettingStatus}</p></div>
+              <p className="text-xs text-muted-foreground pt-2 border-t">Estimated ROI based on market-backed analysis. Not a guarantee of returns.</p>
+            </CardContent></Card>
+            <InvestorCtaGroup projectName={`${CHAPORA_RIVER.name} - ${product.name}`} theme="light" />
+          </div>
+        </div>
+      </section>
+    </div>
+  )
+}
