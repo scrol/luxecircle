@@ -67,11 +67,13 @@ export type InvestmentProject = {
 
 export const BRAND = {
   name: "LuxeCircle",
-  tagline: "AI-vetted real estate across India & Sri Lanka.",
-  heroHeadline: "Curated property intelligence for investors and lifestyle buyers across borders.",
-  subHeadline: "India · Sri Lanka · Verified risks · ROI-led decisions · Retirement & growth portfolios.",
-  whatsapp: "919876543210",
-  email: "invest@luxecircle.com",
+  tagline: "AI-vetted real estate. India & Sri Lanka.",
+  /** Hero must lead with the brand — keep supporting line short. */
+  heroHeadline: "Buy with clarity.",
+  subHeadline: "Cross-border homes and investments, vetted before you commit capital.",
+  whatsapp: process.env.NEXT_PUBLIC_BRAND_WHATSAPP || "919876543210",
+  email: process.env.NEXT_PUBLIC_BRAND_EMAIL || "invest@luxecircle.com",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://luxecircle.in",
 }
 
 export const WHY_LUXECIRCLE = [

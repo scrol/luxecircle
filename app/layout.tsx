@@ -3,21 +3,53 @@ import { SiteShell } from "@/components/site-shell"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/sonner"
 import { BRAND } from "@/lib/luxecircle-data"
-import { Inter } from "next/font/google"
+import { Fraunces, Manrope } from "next/font/google"
 import "./globals.css"
 
-const inter = Inter({ subsets: ["latin"] })
+const sans = Manrope({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+})
+
+const display = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
+})
+
+const siteUrl = BRAND.siteUrl
 
 export const metadata = {
-  title: `${BRAND.name} | AI-Vetted Goa Real Estate for ROI-Led Investors`,
-  description: BRAND.heroHeadline,
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: `${BRAND.name} · AI-vetted real estate across India & Sri Lanka`,
+    template: `%s · ${BRAND.name}`,
+  },
+  description: BRAND.subHeadline,
+  applicationName: BRAND.name,
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: siteUrl,
+    siteName: BRAND.name,
+    title: BRAND.name,
+    description: BRAND.subHeadline,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: BRAND.name,
+    description: BRAND.subHeadline,
+  },
+  robots: { index: true, follow: true },
+  alternates: { canonical: siteUrl },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
+    <html lang="en" className={`${sans.variable} ${display.variable}`}>
+      <body className="font-sans-body">
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
           <SiteShell>{children}</SiteShell>
           <Toaster />
         </ThemeProvider>

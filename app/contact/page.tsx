@@ -1,24 +1,35 @@
 import { ContactForm } from "@/components/contact-form"
 import { InvestorCtaGroup } from "@/components/luxecircle/cta-buttons"
-import { Card, CardContent } from "@/components/ui/card"
 import { BRAND } from "@/lib/luxecircle-data"
-import { Mail, MessageCircle } from "lucide-react"
 
-export const metadata = { title: `Contact | ${BRAND.name}` }
+export const metadata = {
+  title: "Contact",
+  description: `Speak with the ${BRAND.name} investor desk.`,
+}
 
 export default function ContactPage() {
   return (
-    <div className="py-12 md:py-20">
+    <div className="section-pad">
       <div className="container px-4">
-        <div className="max-w-2xl mx-auto text-center mb-12">
-          <h1 className="text-3xl font-bold sm:text-4xl">Contact LuxeCircle</h1>
-          <p className="mt-4 text-muted-foreground">Request full investment analysis, book a site visit, or speak with a LuxeCircle advisor.</p>
-        </div>
-        <div className="grid gap-8 lg:grid-cols-2 max-w-4xl mx-auto">
-          <Card><CardContent className="p-6"><ContactForm /></CardContent></Card>
-          <div className="space-y-6">
-            <Card><CardContent className="p-6"><MessageCircle className="w-8 h-8 text-primary mb-4" /><h2 className="font-semibold mb-2">WhatsApp Investor Desk</h2><InvestorCtaGroup theme="light" /></CardContent></Card>
-            <Card><CardContent className="p-6 flex gap-4"><Mail className="w-8 h-8 text-primary shrink-0" /><div><h2 className="font-semibold">Email</h2><a href={`mailto:${BRAND.email}`} className="text-sm text-primary">{BRAND.email}</a></div></CardContent></Card>
+        <div className="mx-auto grid max-w-5xl gap-12 md:grid-cols-2 md:gap-16">
+          <div>
+            <p className="eyebrow">Investor desk</p>
+            <h1 className="display-title mt-3">Contact {BRAND.name}</h1>
+            <p className="prose-muted mt-4">
+              Request a deck, ROI view, or site visit. Prefer WhatsApp? Use the shortcuts below after submitting the form.
+            </p>
+            <div className="mt-8">
+              <InvestorCtaGroup theme="light" />
+            </div>
+            <p className="mt-8 text-sm text-muted-foreground">
+              Email{" "}
+              <a className="underline underline-offset-2" href={`mailto:${BRAND.email}`}>
+                {BRAND.email}
+              </a>
+            </p>
+          </div>
+          <div className="border border-border/80 bg-white/80 p-6 backdrop-blur md:p-8">
+            <ContactForm />
           </div>
         </div>
       </div>

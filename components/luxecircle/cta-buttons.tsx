@@ -1,25 +1,80 @@
+"use client"
+
 import { Button } from "@/components/ui/button"
 import { BRAND, whatsappLink } from "@/lib/luxecircle-data"
 import Link from "next/link"
-import { MessageCircle, TrendingUp } from "lucide-react"
 
 export function HeroCtas() {
   return (
-    <div className="flex flex-wrap gap-4 justify-center">
-      <Button asChild size="lg" className="h-12 px-8"><Link href="/listings"><TrendingUp className="w-4 h-4 mr-2" />Explore AI-Vetted Properties</Link></Button>
-      <Button asChild size="lg" variant="outline" className="h-12 px-8 border-white/30 text-white hover:bg-white/10 bg-transparent"><Link href="/projects/chapora-river">View Investment Opportunities</Link></Button>
+    <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+      <Button asChild size="lg" className="rounded-sm px-7">
+        <Link href="/listings">Explore listings</Link>
+      </Button>
+      <Button asChild size="lg" variant="outline" className="rounded-sm border-white/35 bg-white/5 px-7 text-white hover:bg-white/12 hover:text-white">
+        <Link href="/projects/chapora-river">View Chapora Riverside</Link>
+      </Button>
     </div>
   )
 }
 
-export function InvestorCtaGroup({ projectName = BRAND.name, theme = "dark" }: { projectName?: string; theme?: "dark" | "light" }) {
-  const msg = (action: string) => `Hi ${BRAND.name}, I'm interested in ${projectName}. ${action}.`
-  const outline = theme === "dark" ? "border-white/30 text-white hover:bg-white/10 bg-transparent" : "bg-transparent"
+export function WhatsAppCta({ message, label = "Continue on WhatsApp" }: { message: string; label?: string }) {
+  return (
+    <Button asChild variant="outline" className="rounded-sm">
+      <a href={whatsappLink(message)} target="_blank" rel="noopener noreferrer">
+        {label}
+      </a>
+    </Button>
+  )
+}
+
+export function ContactCtas() {
   return (
     <div className="flex flex-wrap gap-3">
-      <Button asChild><a href={whatsappLink(msg("Request full investment analysis"))} target="_blank" rel="noopener noreferrer"><MessageCircle className="w-4 h-4 mr-2" />Request Investment Deck</a></Button>
-      <Button asChild variant="outline" className={outline}><a href={whatsappLink(msg("Book a site visit"))} target="_blank" rel="noopener noreferrer">Book Site Visit</a></Button>
-      <Button asChild variant="outline" className={outline}><Link href="/contact">Get ROI Estimate</Link></Button>
+      <Button asChild className="rounded-sm">
+        <Link href="/contact">Speak with {BRAND.name}</Link>
+      </Button>
+      <WhatsAppCta message={`Hi ${BRAND.name}, I'd like to speak with an advisor.`} />
     </div>
   )
 }
+
+export function InvestorCtaGroup({
+  projectName,
+  theme = "light",
+}: {
+  projectName?: string
+  theme?: "light" | "dark"
+}) {
+  const label = projectName || BRAND.name
+  const outline =
+    theme === "dark"
+      ? "rounded-sm border-white/30 bg-transparent text-white hover:bg-white/10"
+      : "rounded-sm"
+
+  return (
+    <div className="flex flex-wrap gap-3">
+      <Button asChild className="rounded-sm">
+        <Link href="/contact">Request deck</Link>
+      </Button>
+      <Button asChild variant="outline" className={outline}>
+        <a
+          href={whatsappLink(`Hi ${BRAND.name}, I'd like an ROI estimate for ${label}.`)}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          ROI estimate
+        </a>
+      </Button>
+      <Button asChild variant="outline" className={outline}>
+        <a
+          href={whatsappLink(`Hi ${BRAND.name}, I'd like to book a site visit for ${label}.`)}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Site visit
+        </a>
+      </Button>
+    </div>
+  )
+}
+

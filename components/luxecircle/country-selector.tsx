@@ -1,32 +1,34 @@
 import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
 import { COUNTRIES } from "@/lib/countries-data"
 import { ArrowRight } from "lucide-react"
+import Image from "next/image"
 import Link from "next/link"
 
-export function CountrySelector({ compact = false }: { compact?: boolean }) {
+export function CountrySelector() {
   return (
-    <div className={`grid gap-6 ${compact ? "sm:grid-cols-2" : "md:grid-cols-2"} max-w-4xl mx-auto`}>
+    <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-2">
       {COUNTRIES.map((country) => (
-        <Card key={country.slug} className="overflow-hidden group hover:shadow-lg transition-shadow">
-          <div className="relative aspect-[16/9] overflow-hidden">
-            <img src={country.heroImage} alt={country.name} className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-            <div className="absolute bottom-4 left-4 right-4 text-white">
-              <p className="text-2xl font-semibold">{country.flag} {country.name}</p>
-              <p className="text-sm text-white/80 mt-1">{country.tagline}</p>
-            </div>
+        <Link
+          key={country.slug}
+          href={`/${country.slug}`}
+          className="group relative block min-h-[320px] overflow-hidden md:min-h-[420px]"
+        >
+          <Image
+            src={country.heroImage}
+            alt={country.name}
+            fill
+            className="object-cover transition-transform duration-700 group-hover:scale-105"
+            sizes="(max-width: 768px) 100vw, 50vw"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/10" />
+          <div className="absolute inset-x-0 bottom-0 p-6 text-white md:p-8">
+            <p className="font-display text-4xl tracking-tight md:text-5xl">{country.name}</p>
+            <p className="mt-2 max-w-sm text-sm text-white/75 md:text-base">{country.tagline}</p>
+            <span className="mt-6 inline-flex items-center text-sm tracking-wide text-white/90">
+              Explore <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </span>
           </div>
-          <CardContent className="p-6">
-            <p className="text-sm text-muted-foreground mb-4 line-clamp-2">{country.subHeadline}</p>
-            <Link href={`/${country.slug}`}>
-              <Button className="w-full gap-2">
-                Explore {country.name}
-                <ArrowRight className="w-4 h-4" />
-              </Button>
-            </Link>
-          </CardContent>
-        </Card>
+        </Link>
       ))}
     </div>
   )

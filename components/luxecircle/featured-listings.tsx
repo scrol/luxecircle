@@ -1,41 +1,33 @@
-"use client"
-
+import { projectToListing } from "@/lib/listings"
+import { listProjects } from "@/lib/server/projects"
 import { ListingCard } from "@/components/luxecircle/listing-card"
-import { allListingItems } from "@/lib/listings"
-import { useProjects } from "@/lib/store"
-import { Button } from "@/components/ui/button"
-import { Brain, ArrowRight } from "lucide-react"
 import Link from "next/link"
+import { Button } from "@/components/ui/button"
+import { ArrowRight } from "lucide-react"
 
-export function FeaturedListings() {
-  const projects = useProjects()
-  const items = allListingItems(undefined, projects).slice(0, 6)
+export async function FeaturedListings() {
+  const projects = await listProjects()
+  const items = projects.slice(0, 3).map(projectToListing)
 
   return (
-    <section className="py-12 bg-muted md:py-24">
+    <section className="section-pad border-t border-border/70 bg-white/40">
       <div className="container px-4">
-        <div className="flex items-center justify-between mb-12">
+        <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">AI-Recommended Listings</h2>
-            <p className="mt-2 text-muted-foreground">Projects selected by AI-assisted vetting for yield, risk visibility, and resale potential</p>
+            <p className="eyebrow">Featured</p>
+            <h2 className="display-title mt-3">Curated for conviction.</h2>
+            <p className="prose-muted mt-3 max-w-lg">Projects that cleared AI-assisted vetting and earn a place on the platform.</p>
           </div>
-          <div className="hidden sm:flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full">
-            <Brain className="w-4 h-4 text-primary" />
-            <span className="text-sm font-medium text-primary">AI Curated</span>
-          </div>
+          <Button asChild variant="outline" className="rounded-sm">
+            <Link href="/listings">
+              All listings <ArrowRight className="ml-2 h-4 w-4" />
+            </Link>
+          </Button>
         </div>
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => (
             <ListingCard key={item.href} item={item} />
           ))}
-        </div>
-        <div className="mt-12 text-center">
-          <Link href="/listings">
-            <Button variant="outline" size="lg" className="gap-2 bg-transparent">
-              View All Listings
-              <ArrowRight className="w-4 h-4" />
-            </Button>
-          </Link>
         </div>
       </div>
     </section>

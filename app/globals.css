@@ -4,31 +4,121 @@
 
 @layer base {
   :root {
-    --background: 220 25% 97%;
-    --foreground: 222 47% 11%;
+    /* Cool stone + ink + muted brass — restrained luxury, not cream/terracotta */
+    --background: 210 20% 98%;
+    --foreground: 210 28% 8%;
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-    --primary: 38 65% 48%;
-    --primary-foreground: 40 30% 98%;
-    --secondary: 220 20% 94%;
-    --secondary-foreground: 222 47% 11%;
-    --muted: 220 18% 92%;
-    --muted-foreground: 220 10% 42%;
-    --accent: 210 40% 18%;
-    --accent-foreground: 40 30% 98%;
-    --destructive: 0 72% 51%;
+    --card-foreground: 210 28% 8%;
+    --primary: 36 22% 42%;
+    --primary-foreground: 40 33% 98%;
+    --secondary: 210 16% 94%;
+    --secondary-foreground: 210 28% 12%;
+    --muted: 210 14% 93%;
+    --muted-foreground: 210 10% 40%;
+    --accent: 210 24% 12%;
+    --accent-foreground: 40 33% 98%;
+    --destructive: 0 72% 46%;
     --destructive-foreground: 0 0% 98%;
-    --border: 220 16% 88%;
-    --input: 220 16% 88%;
-    --ring: 38 65% 48%;
-    --radius: 0.5rem;
+    --border: 210 14% 88%;
+    --input: 210 14% 88%;
+    --ring: 36 22% 42%;
+    --radius: 0.25rem;
+    --ink: 210 28% 8%;
+    --brass: 36 22% 42%;
+    --mist: 210 20% 96%;
   }
-  * { @apply border-border; }
-  body { @apply bg-background text-foreground antialiased; }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, hsl(210 30% 92% / 0.9), transparent),
+      linear-gradient(180deg, hsl(var(--background)), hsl(210 18% 97%));
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: hsl(36 22% 42% / 0.22);
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: var(--font-display), ui-serif, Georgia, serif;
+  }
+
+  .font-sans-body {
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .luxe-gradient {
+    background: linear-gradient(
+      160deg,
+      hsl(210 28% 6% / 0.55) 0%,
+      hsl(210 24% 10% / 0.72) 45%,
+      hsl(210 30% 4% / 0.88) 100%
+    );
+  }
+
+  .section-pad {
+    @apply py-20 md:py-28;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-[0.22em] text-primary;
+  }
+
+  .display-title {
+    @apply font-display text-4xl leading-[1.05] tracking-tight sm:text-5xl md:text-6xl;
+  }
+
+  .prose-muted {
+    @apply text-base leading-relaxed text-muted-foreground md:text-lg;
+  }
 }
 
 @layer utilities {
-  .luxe-gradient {
-    background: linear-gradient(135deg, hsl(222 47% 11%) 0%, hsl(210 40% 18%) 50%, hsl(222 47% 8%) 100%);
+  .text-balance {
+    text-wrap: balance;
   }
+
+  .animate-fade-up {
+    animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 1.1s ease both;
+  }
+
+  .animate-ken {
+    animation: ken 28s ease-out forwards;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ken {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
 }

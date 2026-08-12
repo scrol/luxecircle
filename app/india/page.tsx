@@ -1,119 +1,103 @@
-"use client"
-
-import { ListingCard } from "@/components/luxecircle/listing-card"
-import { InvestorCtaGroup } from "@/components/luxecircle/cta-buttons"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
-import { getCountry } from "@/lib/countries-data"
-import { formatPricePerSqFt } from "@/lib/luxecircle-data"
+import { ContactForm } from "@/components/contact-form"
 import { projectToListing } from "@/lib/listings"
-import { useProjects, useProjectBySlug } from "@/lib/store"
-import { ArrowRight, Check, MapPin, ShieldCheck, Sparkles, TrendingUp } from "lucide-react"
+import { getCountry } from "@/lib/countries-data"
+import { listProjects } from "@/lib/server/projects"
+import { formatPriceINR, formatPricePerSqFt } from "@/lib/luxecircle-data"
+import { ListingCard } from "@/components/luxecircle/listing-card"
+import { Button } from "@/components/ui/button"
+import Image from "next/image"
 import Link from "next/link"
+import { notFound } from "next/navigation"
 
-const country = getCountry("india")!
+export const metadata = {
+  title: "India · Goa",
+  description: "AI-vetted Goa investment apartments — below-market entry in North Goa's growth corridors.",
+}
 
-export default function IndiaPage() {
-  const projects = useProjects().filter((p) => p.country === "india")
-  const featured = useProjectBySlug("chapora-river") ?? projects[0]
+export default async function IndiaPage() {
+  const country = getCountry("india")
+  if (!country) notFound()
+  const projects = await listProjects({ country: "india" })
+  const featured = projects[0]
+  const cards = projects.map(projectToListing)
 
   return (
-    <div>
-      <section className="relative min-h-[70vh] flex items-end overflow-hidden">
-        <img src={country.heroImage} alt="Goa riverside" className="absolute inset-0 object-cover w-full h-full" />
-        <div className="absolute inset-0 luxe-gradient opacity-85" />
-        <div className="container relative z-10 px-4 pb-16 pt-32 text-white">
-          <Badge className="mb-4 bg-white/20 text-white border-0">{country.flag} LuxeCircle India</Badge>
-          <h1 className="text-4xl font-bold sm:text-5xl md:text-6xl mb-4 max-w-3xl">{country.headline}</h1>
-          <p className="text-lg text-white/80 max-w-2xl mb-8">{country.subHeadline}</p>
-          <div className="flex flex-wrap gap-3">
+    <>
+      <section className="relative flex min-h-[78vh] items-end overflow-hidden">
+        <Image src={country.heroImage} alt="Goa" fill priority className="object-cover animate-ken" sizes="100vw" />
+        <div className="absolute inset-0 luxe-gradient" />
+        <div className="container relative z-10 px-4 pb-16 pt-28 text-white">
+          <p className="font-display text-5xl tracking-tight md:text-7xl">India</p>
+          <h1 className="mt-4 max-w-2xl font-display text-3xl tracking-tight md:text-5xl">{country.headline}</h1>
+          <p className="mt-4 max-w-xl text-white/75">{country.subHeadline}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button asChild className="rounded-sm">
+              <Link href="/listings?country=india">Browse Goa listings</Link>
+            </Button>
             {featured && (
-              <Button asChild size="lg" className="bg-primary hover:bg-primary/90">
-                <Link href={`/projects/${featured.slug}`}>View {featured.name} <ArrowRight className="w-4 h-4 ml-2" /></Link>
+              <Button asChild variant="outline" className="rounded-sm border-white/30 bg-transparent text-white hover:bg-white/10">
+                <Link href={`/projects/${featured.slug}`}>Featured: {featured.name}</Link>
               </Button>
             )}
-            <Button asChild size="lg" variant="outline" className="border-white/30 text-white hover:bg-white/10 bg-transparent">
-              <Link href="/listings?country=india">All India Listings</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 border-b">
-        <div className="container px-4">
-          <div className="max-w-2xl mx-auto text-center mb-12">
-            <p className="text-sm font-medium uppercase tracking-widest text-primary mb-2">Active Market</p>
-            <h2 className="text-3xl font-bold">Goa — North Goa, Siolim Corridor</h2>
-            <p className="mt-4 text-muted-foreground">LuxeCircle India currently lists curated projects in Goa. More Indian markets coming soon.</p>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-3 max-w-3xl mx-auto">
-            {country.markets.map((m) => (
-              <Card key={m.slug}><CardContent className="p-5 text-center">
-                <MapPin className="w-6 h-6 text-primary mx-auto mb-2" />
-                <p className="font-semibold">{m.name}</p>
-                <p className="text-xs text-muted-foreground mt-1">{m.description}</p>
-              </CardContent></Card>
-            ))}
           </div>
         </div>
       </section>
 
       {featured && (
-        <section className="py-16 bg-muted/40">
-          <div className="container px-4">
-            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
-              <div>
-                <Badge className="mb-3 bg-emerald-600 text-white border-0">Featured Project</Badge>
-                <h2 className="text-3xl font-bold">{featured.name}</h2>
-                <p className="text-muted-foreground mt-2">{featured.tagline}</p>
-              </div>
-              <Link href={`/projects/${featured.slug}`}><Button className="gap-2">Full Project Page <ArrowRight className="w-4 h-4" /></Button></Link>
+        <section className="section-pad border-b">
+          <div className="container grid items-center gap-10 px-4 md:grid-cols-2">
+            <div className="relative aspect-[4/3] overflow-hidden">
+              <Image src={featured.heroImage} alt={featured.name} fill className="object-cover" sizes="50vw" />
             </div>
-
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-10">
-              <Card><CardContent className="p-5"><TrendingUp className="w-5 h-5 text-primary mb-2" /><p className="text-xs text-muted-foreground">Starting Price</p><p className="font-bold">{formatPricePerSqFt(featured.pricePerSqFt)}</p><p className="text-xs text-emerald-600 mt-1">vs {formatPricePerSqFt(featured.marketPricePerSqFt)} market</p></CardContent></Card>
-              <Card><CardContent className="p-5"><Sparkles className="w-5 h-5 text-primary mb-2" /><p className="text-xs text-muted-foreground">Amenities</p><p className="font-bold">{featured.investmentSnapshot.amenityLevel}</p></CardContent></Card>
-              <Card><CardContent className="p-5"><ShieldCheck className="w-5 h-5 text-primary mb-2" /><p className="text-xs text-muted-foreground">Possession</p><p className="font-bold">{featured.completionTimeline}</p></CardContent></Card>
-              <Card><CardContent className="p-5"><MapPin className="w-5 h-5 text-primary mb-2" /><p className="text-xs text-muted-foreground">Location</p><p className="font-bold">{featured.market}</p></CardContent></Card>
-            </div>
-
-            <h3 className="text-xl font-bold mb-6">Project Highlights</h3>
-            <div className="grid gap-3 sm:grid-cols-2 max-w-4xl">
-              {featured.keyHighlights.map((h) => (
-                <div key={h} className="flex items-start gap-3 p-4 rounded-lg border bg-background">
-                  <Check className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                  <p className="text-sm">{h}</p>
+            <div>
+              <p className="eyebrow">Featured project</p>
+              <h2 className="display-title mt-3">{featured.name}</h2>
+              <p className="prose-muted mt-4">{featured.tagline}</p>
+              <dl className="mt-8 grid grid-cols-2 gap-4 text-sm">
+                <div>
+                  <dt className="text-muted-foreground">From</dt>
+                  <dd className="mt-1 font-medium">{formatPriceINR(featured.startingPrice)}</dd>
                 </div>
-              ))}
+                <div>
+                  <dt className="text-muted-foreground">Entry</dt>
+                  <dd className="mt-1 font-medium">{formatPricePerSqFt(featured.pricePerSqFt)}</dd>
+                </div>
+                <div>
+                  <dt className="text-muted-foreground">Market comps</dt>
+                  <dd className="mt-1 font-medium">{formatPricePerSqFt(featured.marketPricePerSqFt)}+</dd>
+                </div>
+                <div>
+                  <dt className="text-muted-foreground">Possession</dt>
+                  <dd className="mt-1 font-medium">{featured.completionTimeline}</dd>
+                </div>
+              </dl>
+              <Button asChild className="mt-8 rounded-sm">
+                <Link href={`/projects/${featured.slug}`}>Open project</Link>
+              </Button>
             </div>
           </div>
         </section>
       )}
 
-      <section className="py-16">
+      <section className="section-pad">
         <div className="container px-4">
-          <h2 className="text-3xl font-bold mb-8 text-center">India Listings</h2>
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto">
-            {projects.map((p) => (
-              <ListingCard key={p.id} item={projectToListing(p)} />
+          <h2 className="display-title mb-10">Goa inventory</h2>
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {cards.map((item) => (
+              <ListingCard key={item.href} item={item} />
             ))}
-            {projects.length === 0 && (
-              <p className="col-span-full text-center text-muted-foreground">No India projects listed yet.</p>
-            )}
           </div>
         </div>
       </section>
 
-      {featured && (
-        <section className="py-16 luxe-gradient text-white">
-          <div className="container px-4 text-center max-w-2xl mx-auto">
-            <h2 className="text-3xl font-bold mb-4">Invest in Goa with visibility</h2>
-            <p className="text-white/75 mb-8">Request the investment deck, schedule a site visit, or get an ROI estimate.</p>
-            <InvestorCtaGroup projectName={featured.name} theme="dark" />
+      <section className="section-pad border-t bg-white/50">
+        <div className="container mx-auto max-w-lg px-4">
+          <h2 className="display-title text-center">Talk Goa with us</h2>
+          <div className="mt-8 border border-border/80 bg-white p-6 md:p-8">
+            <ContactForm />
           </div>
-        </section>
-      )}
-    </div>
+        </div>
+      </section>
+    </>
   )
 }

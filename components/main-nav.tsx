@@ -2,66 +2,111 @@
 
 import { Button } from "@/components/ui/button"
 import { BRAND } from "@/lib/luxecircle-data"
-import { Menu, Sparkles, X, Brain } from "lucide-react"
+import { Menu, X } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 const NAV = [
-  { href: "/", label: "Home" },
   { href: "/india", label: "India" },
   { href: "/sri-lanka", label: "Sri Lanka" },
   { href: "/listings", label: "Listings" },
-  { href: "/projects/chapora-river", label: "Chapora Riverside" },
-  { href: "/how-ai-vetting-works", label: "AI Vetting" },
+  { href: "/projects/chapora-river", label: "Chapora" },
+  { href: "/how-ai-vetting-works", label: "Vetting" },
   { href: "/contact", label: "Contact" },
 ]
 
 export function MainNav() {
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname()
   const isAdmin = pathname?.startsWith("/admin")
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
+
+  useEffect(() => {
+    setOpen(false)
+  }, [pathname])
+
   if (isAdmin) return null
 
   return (
     <>
-      <header className="fixed top-0 inset-x-0 z-50 border-b border-border/60 bg-background/90 backdrop-blur-xl">
-        <div className="container flex h-16 items-center justify-between px-4">
-          <Link href="/" className="flex items-center gap-2 font-semibold">
-            <div className="flex h-8 w-8 items-center justify-center rounded-md luxe-gradient">
-              <Sparkles className="h-4 w-4 text-[hsl(38,65%,58%)]" />
-            </div>
-            <span className="hidden sm:inline">{BRAND.name}</span>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-sm"
+      >
+        Skip to content
+      </a>
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+          scrolled || open ? "border-b border-border/70 bg-background/90 backdrop-blur-xl" : "bg-transparent"
+        }`}
+      >
+        <div className="container flex h-16 items-center justify-between px-4 md:h-20">
+          <Link href="/" className="group flex items-baseline gap-2" aria-label={`${BRAND.name} home`}>
+            <span className="font-display text-2xl tracking-tight text-foreground md:text-[1.75rem]">{BRAND.name}</span>
           </Link>
-          <nav className="hidden lg:flex items-center gap-6">
-            {NAV.map((l) => (
-              <Link key={l.href} href={l.href} className="text-sm text-muted-foreground hover:text-foreground transition-colors">{l.label}</Link>
-            ))}
+
+          <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
+            {NAV.map((l) => {
+              const active = pathname === l.href || (l.href !== "/" && pathname?.startsWith(l.href))
+              return (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  className={`text-[13px] tracking-wide transition-colors ${
+                    active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {l.label}
+                </Link>
+              )
+            })}
           </nav>
+
           <div className="flex items-center gap-2">
-            <Button asChild className="hidden md:inline-flex bg-rose-500 hover:bg-rose-600">
-              <Link href="/how-ai-vetting-works">
-                <Brain className="w-4 h-4 mr-2" />
-                Get AI Insights
-              </Link>
+            <Button asChild variant="default" className="hidden rounded-sm px-5 md:inline-flex">
+              <Link href="/contact">Speak with us</Link>
             </Button>
-            <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(true)}><Menu className="h-5 w-5" /></Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="lg:hidden"
+              aria-expanded={open}
+              aria-controls="mobile-nav"
+              aria-label={open ? "Close menu" : "Open menu"}
+              onClick={() => setOpen((v) => !v)}
+            >
+              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </Button>
           </div>
         </div>
       </header>
+
       {open && (
-        <div className="fixed inset-0 z-50 bg-background lg:hidden">
-          <div className="container flex flex-col h-full p-4">
-            <div className="flex h-16 items-center justify-between">
-              <Link href="/" className="font-semibold flex items-center gap-2" onClick={() => setOpen(false)}><Sparkles className="h-5 w-5 text-primary" />{BRAND.name}</Link>
-              <Button variant="ghost" size="icon" onClick={() => setOpen(false)}><X className="h-5 w-5" /></Button>
-            </div>
-            <nav className="flex flex-col gap-6 py-8">
-              {NAV.map((l) => (<Link key={l.href} href={l.href} className="text-xl font-medium" onClick={() => setOpen(false)}>{l.label}</Link>))}
-              <Button asChild size="lg" className="bg-rose-500 hover:bg-rose-600">
-                <Link href="/how-ai-vetting-works" onClick={() => setOpen(false)}>Get AI Insights</Link>
-              </Button>
+        <div id="mobile-nav" className="fixed inset-0 z-40 bg-background/98 backdrop-blur-xl lg:hidden" role="dialog" aria-modal="true">
+          <div className="container flex h-full flex-col px-4 pb-10 pt-24">
+            <nav className="flex flex-col gap-6" aria-label="Mobile">
+              {NAV.map((l) => (
+                <Link key={l.href} href={l.href} className="font-display text-3xl tracking-tight" onClick={() => setOpen(false)}>
+                  {l.label}
+                </Link>
+              ))}
             </nav>
+            <div className="mt-auto">
+              <Button asChild size="lg" className="w-full rounded-sm">
+                <Link href="/contact" onClick={() => setOpen(false)}>
+                  Speak with us
+                </Link>
+              </Button>
+              <p className="mt-4 text-center text-sm text-muted-foreground">{BRAND.tagline}</p>
+            </div>
           </div>
         </div>
       )}

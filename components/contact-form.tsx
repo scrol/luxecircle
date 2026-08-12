@@ -15,34 +15,88 @@ export function ContactForm() {
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
     setLoading(true)
-    const fd = new FormData(e.currentTarget)
-    const msg = `Name: ${fd.get("name")}\nEmail: ${fd.get("email")}\nPhone: ${fd.get("phone")}\nInterest: ${fd.get("interest")}\nMessage: ${fd.get("message") || "N/A"}`
-    await new Promise((r) => setTimeout(r, 800))
-    window.open(whatsappLink(`Hi ${BRAND.name}, investor enquiry:\n${msg}`), "_blank")
-    toast.success("Redirecting to WhatsApp with your enquiry.")
-    setLoading(false)
-    e.currentTarget.reset()
+    const form = e.currentTarget
+    const fd = new FormData(form)
+    const payload = {
+      name: String(fd.get("name") || ""),
+      email: String(fd.get("email") || ""),
+      phone: String(fd.get("phone") || ""),
+      interest: String(fd.get("interest") || ""),
+      message: String(fd.get("message") || "") || null,
+    }
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(data.error || "Failed")
+
+      toast.success("Enquiry received. Opening WhatsApp to continue the conversation.")
+      const msg = `Hi ${BRAND.name}, investor enquiry:\nName: ${payload.name}\nEmail: ${payload.email}\nPhone: ${payload.phone}\nInterest: ${payload.interest}\nMessage: ${payload.message || "N/A"}`
+      window.open(whatsappLink(msg), "_blank", "noopener,noreferrer")
+      form.reset()
+    } catch {
+      toast.error("Could not submit online. Opening WhatsApp instead.")
+      const msg = `Hi ${BRAND.name}, investor enquiry from ${payload.name} (${payload.email}, ${payload.phone}) — ${payload.interest}`
+      window.open(whatsappLink(msg), "_blank", "noopener,noreferrer")
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <div><Label htmlFor="name">Name</Label><Input id="name" name="name" required placeholder="Your name" /></div>
-      <div><Label htmlFor="email">Email</Label><Input id="email" name="email" type="email" required placeholder="you@email.com" /></div>
-      <div><Label htmlFor="phone">Phone</Label><Input id="phone" name="phone" type="tel" required placeholder="+91 98765 43210" /></div>
-      <div><Label htmlFor="interest">Interested In</Label>
-        <select id="interest" name="interest" required className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm">
-          <option value="">Select...</option>
-          <option value="investment-deck">Request Investment Deck</option>
-          <option value="roi">Get ROI Estimate</option>
-          <option value="site-visit">Book Site Visit</option>
-          <option value="chapora">LuxeCircle - Chapora River</option>
-          <option value="studio">Studio Apartment</option>
-          <option value="1bhk">1BHK Apartment</option>
-          <option value="advisor">Speak to Advisor</option>
+    <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+      <div>
+        <Label htmlFor="name">Name</Label>
+        <Input id="name" name="name" required autoComplete="name" placeholder="Your name" className="rounded-sm" />
+      </div>
+      <div>
+        <Label htmlFor="email">Email</Label>
+        <Input id="email" name="email" type="email" required autoComplete="email" placeholder="you@email.com" className="rounded-sm" />
+      </div>
+      <div>
+        <Label htmlFor="phone">Phone</Label>
+        <Input id="phone" name="phone" type="tel" required autoComplete="tel" placeholder="+91 98765 43210" className="rounded-sm" />
+      </div>
+      <div>
+        <Label htmlFor="interest">Interested in</Label>
+        <select
+          id="interest"
+          name="interest"
+          required
+          className="flex h-10 w-full rounded-sm border border-input bg-background px-3 py-2 text-sm"
+          defaultValue=""
+        >
+          <option value="" disabled>
+            Select…
+          </option>
+          <option value="investment-deck">Request investment deck</option>
+          <option value="roi">Get ROI estimate</option>
+          <option value="site-visit">Book site visit</option>
+          <option value="chapora">Chapora Riverside</option>
+          <option value="india-goa">India · Goa</option>
+          <option value="sri-lanka">Sri Lanka</option>
+          <option value="advisor">Speak to an advisor</option>
         </select>
       </div>
-      <div><Label htmlFor="message">Message (optional)</Label><Textarea id="message" name="message" placeholder="Tell us about your investment goals..." /></div>
-      <Button type="submit" className="w-full" disabled={loading}>{loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}{loading ? "Sending..." : "Submit Investor Enquiry"}</Button>
+      <div>
+        <Label htmlFor="message">Message (optional)</Label>
+        <Textarea id="message" name="message" placeholder="Timeline, budget, or preference…" className="rounded-sm" />
+      </div>
+      <Button type="submit" className="w-full rounded-sm" disabled={loading}>
+        {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+        {loading ? "Sending…" : "Submit enquiry"}
+      </Button>
+      <p className="text-xs text-muted-foreground">
+        By submitting, you agree to our{" "}
+        <a href="/privacy" className="underline underline-offset-2">
+          Privacy Policy
+        </a>
+        . We store your enquiry securely and may follow up by email or WhatsApp.
+      </p>
     </form>
   )
 }

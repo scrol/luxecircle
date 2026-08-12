@@ -1,8 +1,8 @@
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
 import { formatPriceINR } from "@/lib/luxecircle-data"
-import { ArrowRight, Brain, TrendingUp } from "lucide-react"
+import { ArrowRight } from "lucide-react"
+import Image from "next/image"
 import Link from "next/link"
 
 export type ListingCardItem = {
@@ -26,48 +26,44 @@ export type ListingCardItem = {
 
 export function ListingCard({ item }: { item: ListingCardItem }) {
   return (
-    <Card className="overflow-hidden group">
-      <Link href={item.href}>
-        <div className="relative aspect-[4/3] overflow-hidden">
-          <img
-            src={item.image}
-            alt={item.title}
-            className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
-          />
-          <div className="absolute top-4 left-4 flex gap-2">
-            <Badge className="bg-primary/90 hover:bg-primary/90" variant="default">
-              <Brain className="w-3 h-3 mr-1" />
-              AI Score: {item.aiScore}
-            </Badge>
-            <Badge className="bg-background/90 hover:bg-background/90 text-foreground border" variant="secondary">
-              {item.countryLabel}
-            </Badge>
-          </div>
-          <Badge className="absolute top-4 right-4 bg-background/80 hover:bg-background/80" variant="secondary">
+    <article className="group flex h-full flex-col overflow-hidden border border-border/80 bg-white/80">
+      <Link href={item.href} className="relative aspect-[4/3] overflow-hidden">
+        <Image
+          src={item.image}
+          alt={item.title}
+          fill
+          className="object-cover transition-transform duration-700 group-hover:scale-105"
+          sizes="(max-width: 768px) 100vw, 33vw"
+        />
+        <div className="absolute left-3 top-3 flex flex-wrap gap-2">
+          <Badge className="rounded-sm bg-background/90 text-foreground hover:bg-background/90">{item.countryLabel}</Badge>
+          <Badge variant="secondary" className="rounded-sm">
             {item.status}
           </Badge>
         </div>
       </Link>
-      <CardContent className="p-6">
-        <div className="flex items-center justify-between mb-2">
-          <div className="text-sm text-muted-foreground">{item.meta}</div>
-          <div className="text-sm font-semibold">{formatPriceINR(item.price)}</div>
+      <div className="flex flex-1 flex-col p-5">
+        <div className="mb-2 flex items-start justify-between gap-3 text-sm text-muted-foreground">
+          <span>{item.meta}</span>
+          <span className="shrink-0 font-medium text-foreground">{formatPriceINR(item.price)}</span>
         </div>
-        <h3 className="mb-2 text-xl font-semibold">{item.title}</h3>
-        <p className="mb-4 text-sm text-muted-foreground line-clamp-2">{item.description}</p>
-        <div className="flex items-center gap-2 mb-4 p-2 bg-primary/5 rounded-lg">
-          <TrendingUp className="w-4 h-4 text-primary" />
-          <span className="text-xs text-primary font-medium">
-            {item.appreciation} · Est. yield {item.yieldLabel}
-          </span>
-        </div>
-        <Link href={item.href}>
-          <Button variant="outline" className="w-full gap-2 bg-transparent">
-            View Project
-            <ArrowRight className="w-4 h-4" />
+        <h3 className="font-display text-2xl leading-tight tracking-tight">
+          <Link href={item.href} className="hover:opacity-80">
+            {item.title}
+          </Link>
+        </h3>
+        <p className="mt-3 line-clamp-2 text-sm text-muted-foreground">{item.description}</p>
+        <p className="mt-4 text-xs text-primary">
+          {item.appreciation} · Est. yield {item.yieldLabel}
+        </p>
+        <div className="mt-auto pt-5">
+          <Button asChild variant="outline" className="w-full rounded-sm">
+            <Link href={item.href}>
+              View project <ArrowRight className="ml-2 h-4 w-4" />
+            </Link>
           </Button>
-        </Link>
-      </CardContent>
-    </Card>
+        </div>
+      </div>
+    </article>
   )
 }

@@ -1,0 +1,66 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id                   String   @id
+  slug                 String   @unique
+  name                 String
+  formerName           String?
+  country              String
+  region               String
+  market               String
+  tagline              String
+  location             String
+  positioning          String
+  description          String
+  heroImage            String
+  galleryJson          String   @default("[]")
+  viewType             String
+  productTypesJson     String   @default("[]")
+  startingPrice        Int
+  pricePerSqFt         Int
+  marketPricePerSqFt   Int
+  completionTimeline   String
+  estimatedRentalYield String
+  amenityScore         Int
+  aiVettingStatus      String
+  rentalPotential      String
+  resalePotential      String
+  locationGrowthScore  String
+  keyHighlightsJson    String   @default("[]")
+  amenitiesJson        String   @default("[]")
+  productsJson         String   @default("[]")
+  investmentSnapshotJson String @default("{}")
+  whyThisProjectJson   String   @default("[]")
+  aiAnalysisJson       String   @default("{}")
+  locationIntelligenceJson String @default("[]")
+  published            Boolean  @default(true)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+}
+
+model Lead {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String
+  interest  String
+  message   String?
+  source    String   @default("website")
+  status    String   @default("new")
+  createdAt DateTime @default(now())
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
