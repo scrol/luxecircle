@@ -21,6 +21,13 @@ export function MainNav() {
   const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname()
   const isAdmin = pathname?.startsWith("/admin")
+  const overDarkHero =
+    !scrolled &&
+    !open &&
+    (pathname === "/" ||
+      pathname?.startsWith("/india") ||
+      pathname?.startsWith("/sri-lanka") ||
+      pathname?.startsWith("/projects/"))
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -45,12 +52,20 @@ export function MainNav() {
       </a>
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-          scrolled || open ? "border-b border-border/70 bg-background/90 backdrop-blur-xl" : "bg-transparent"
+          scrolled || open || !overDarkHero
+            ? "border-b border-border/70 bg-background/95 backdrop-blur-xl"
+            : "bg-transparent"
         }`}
       >
         <div className="container flex h-16 items-center justify-between px-4 md:h-20">
           <Link href="/" className="group flex items-baseline gap-2" aria-label={`${BRAND.name} home`}>
-            <span className="font-display text-2xl tracking-tight text-foreground md:text-[1.75rem]">{BRAND.name}</span>
+            <span
+              className={`font-display text-2xl tracking-tight md:text-[1.75rem] ${
+                overDarkHero ? "text-white" : "text-foreground"
+              }`}
+            >
+              {BRAND.name}
+            </span>
           </Link>
 
           <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
@@ -60,8 +75,14 @@ export function MainNav() {
                 <Link
                   key={l.href}
                   href={l.href}
-                  className={`text-[13px] tracking-wide transition-colors ${
-                    active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                  className={`text-[13px] font-semibold tracking-[0.04em] transition-colors ${
+                    overDarkHero
+                      ? active
+                        ? "text-white"
+                        : "text-white hover:text-white/90"
+                      : active
+                        ? "text-foreground"
+                        : "text-foreground hover:text-primary"
                   }`}
                 >
                   {l.label}
@@ -77,7 +98,7 @@ export function MainNav() {
             <Button
               variant="ghost"
               size="icon"
-              className="lg:hidden"
+              className={`lg:hidden ${overDarkHero ? "text-white hover:bg-white/10 hover:text-white" : ""}`}
               aria-expanded={open}
               aria-controls="mobile-nav"
               aria-label={open ? "Close menu" : "Open menu"}
