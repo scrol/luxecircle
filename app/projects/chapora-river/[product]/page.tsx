@@ -1,8 +1,8 @@
 import { InvestorCtaGroup } from "@/components/luxecircle/cta-buttons"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
-import { CHAPORA_RIVER, formatPriceINR, getProduct } from "@/lib/luxecircle-data"
-import { ArrowLeft, Check, Percent, ShieldCheck } from "lucide-react"
+import { CHAPORA_RIVER, formatPriceINR, formatPricePerSqFt, getProduct } from "@/lib/luxecircle-data"
+import { ArrowLeft, Check, Percent, Ruler, ShieldCheck } from "lucide-react"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 
@@ -20,10 +20,10 @@ export default function ProductPage({ params }: { params: { product: string } })
         <img src={product.image} alt={product.name} className="absolute inset-0 object-cover w-full h-full" />
         <div className="absolute inset-0 bg-black/60" />
         <div className="container relative z-10 px-4 py-16 text-white">
-          <Link href="/projects/chapora-river" className="inline-flex items-center text-sm text-white/80 hover:text-white mb-6"><ArrowLeft className="w-4 h-4 mr-2" />Back to Chapora River</Link>
+          <Link href="/projects/chapora-river" className="inline-flex items-center text-sm text-white/80 hover:text-white mb-6"><ArrowLeft className="w-4 h-4 mr-2" />Back to Chapora Riverside</Link>
           <Badge className="mb-3 bg-white/20 text-white border-0">{product.type}</Badge>
           <h1 className="text-3xl font-bold sm:text-4xl mb-2">{product.name}</h1>
-          <p className="text-white/80">{CHAPORA_RIVER.name} · {product.viewType}</p>
+          <p className="text-white/80">{CHAPORA_RIVER.name} · {product.sqft} sq ft · {product.viewType}</p>
         </div>
       </section>
       <section className="py-12 md:py-16">
@@ -35,8 +35,10 @@ export default function ProductPage({ params }: { params: { product: string } })
           </div>
           <div className="space-y-6">
             <Card><CardContent className="p-6 space-y-4">
-              <div><p className="text-xs uppercase text-muted-foreground">Starting Price</p><p className="text-2xl font-bold">{formatPriceINR(product.startingPrice)}</p></div>
+              <div><p className="text-xs uppercase text-muted-foreground">Starting Price</p><p className="text-2xl font-bold">{formatPriceINR(product.startingPrice)}</p><p className="text-sm text-muted-foreground">{formatPricePerSqFt(product.pricePerSqFt)} · {product.sqft} sq ft</p></div>
+              <div><p className="text-xs uppercase text-muted-foreground flex items-center gap-1"><Ruler className="w-3 h-3" />Market Rate</p><p className="font-semibold">{formatPricePerSqFt(CHAPORA_RIVER.marketPricePerSqFt)}+ in area</p></div>
               <div><p className="text-xs uppercase text-muted-foreground flex items-center gap-1"><Percent className="w-3 h-3" />Est. Rental Yield</p><p className="font-semibold">{product.estimatedRentalYield}</p></div>
+              <div><p className="text-xs uppercase text-muted-foreground flex items-center gap-1"><ShieldCheck className="w-3 h-3" />Possession</p><p className="font-semibold">{CHAPORA_RIVER.completionTimeline}</p></div>
               <div><p className="text-xs uppercase text-muted-foreground flex items-center gap-1"><ShieldCheck className="w-3 h-3" />AI Vetting</p><p className="font-semibold">{CHAPORA_RIVER.aiVettingStatus}</p></div>
               <p className="text-xs text-muted-foreground pt-2 border-t">Estimated ROI based on market-backed analysis. Not a guarantee of returns.</p>
             </CardContent></Card>

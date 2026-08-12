@@ -11,8 +11,11 @@ export type ListingCardItem = {
   description: string
   image: string
   location: string
+  country: string
+  countryLabel: string
   type: string
   price: number
+  pricePerSqFt: number
   yieldLabel: string
   amenityScore: number
   aiScore: number
@@ -35,6 +38,9 @@ export function ListingCard({ item }: { item: ListingCardItem }) {
             <Badge className="bg-primary/90 hover:bg-primary/90" variant="default">
               <Brain className="w-3 h-3 mr-1" />
               AI Score: {item.aiScore}
+            </Badge>
+            <Badge className="bg-background/90 hover:bg-background/90 text-foreground border" variant="secondary">
+              {item.countryLabel}
             </Badge>
           </div>
           <Badge className="absolute top-4 right-4 bg-background/80 hover:bg-background/80" variant="secondary">

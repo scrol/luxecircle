@@ -9,11 +9,11 @@ import { useState } from "react"
 
 const NAV = [
   { href: "/", label: "Home" },
-  { href: "/properties", label: "Properties" },
-  { href: "/listings", label: "AI-Vetted Listings" },
-  { href: "/projects/chapora-river", label: "Chapora River" },
-  { href: "/how-ai-vetting-works", label: "How AI Vetting Works" },
-  { href: "/investment-thesis", label: "Investment Thesis" },
+  { href: "/india", label: "India" },
+  { href: "/sri-lanka", label: "Sri Lanka" },
+  { href: "/listings", label: "Listings" },
+  { href: "/projects/chapora-river", label: "Chapora Riverside" },
+  { href: "/how-ai-vetting-works", label: "AI Vetting" },
   { href: "/contact", label: "Contact" },
 ]
 

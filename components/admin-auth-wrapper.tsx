@@ -2,26 +2,24 @@
 
 import { useStore } from "@/lib/store"
 import { useRouter } from "next/navigation"
-import { useEffect, useState } from "react"
+import { useEffect } from "react"
 import { Loader2 } from "lucide-react"
 
 export function AdminAuthWrapper({ children }: { children: React.ReactNode }) {
-  const [ready, setReady] = useState(false)
   const router = useRouter()
   const isAuthenticated = useStore((s) => s.isAuthenticated)
+  const hasHydrated = useStore((s) => s.hasHydrated)
 
   useEffect(() => {
-    const unsub = useStore.persist.onFinishHydration(() => setReady(true))
-    if (useStore.persist.hasHydrated()) setReady(true)
-    return unsub
-  }, [])
+    if (hasHydrated && !isAuthenticated) router.replace("/admin/login")
+  }, [hasHydrated, isAuthenticated, router])
 
-  useEffect(() => {
-    if (ready && !isAuthenticated) router.replace("/admin/login")
-  }, [ready, isAuthenticated, router])
-
-  if (!ready || !isAuthenticated) {
-    return <div className="min-h-screen flex items-center justify-center"><Loader2 className="h-8 w-8 animate-spin" /></div>
+  if (!hasHydrated || !isAuthenticated) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <Loader2 className="h-8 w-8 animate-spin" />
+      </div>
+    )
   }
   return <>{children}</>
 }

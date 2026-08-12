@@ -1,12 +1,12 @@
-import { ListingCard } from "@/components/luxecircle/listing-card"
+import { FeaturedListings } from "@/components/luxecircle/featured-listings"
 import { SearchForm } from "@/components/luxecircle/search-form"
 import { HeroCtas } from "@/components/luxecircle/cta-buttons"
+import { CountrySelector } from "@/components/luxecircle/country-selector"
 import { ContactForm } from "@/components/contact-form"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { allListingItems } from "@/lib/listings"
 import { BRAND, WHY_LUXECIRCLE } from "@/lib/luxecircle-data"
-import { ArrowRight, BarChart3, Brain, FileSearch, MapPin, Percent, ShieldCheck, Sparkles, TrendingUp } from "lucide-react"
+import { ArrowRight, BarChart3, FileSearch, Globe, MapPin, Percent, ShieldCheck, Sparkles, TrendingUp } from "lucide-react"
 import Link from "next/link"
 import { Suspense } from "react"
 
@@ -31,8 +31,19 @@ export default function Home() {
       <section className="py-16 md:py-24 border-b">
         <div className="container px-4">
           <div className="max-w-2xl mx-auto mb-14 text-center">
+            <p className="text-sm font-medium uppercase tracking-widest text-primary mb-2 flex items-center justify-center gap-2"><Globe className="w-4 h-4" />Two Countries · One Platform</p>
+            <h2 className="text-3xl font-bold sm:text-4xl">Choose your market</h2>
+            <p className="mt-4 text-muted-foreground">India for Goa investment apartments · Sri Lanka for retirement living and growth investing</p>
+          </div>
+          <CountrySelector />
+        </div>
+      </section>
+
+      <section className="py-16 md:py-24 border-b">
+        <div className="container px-4">
+          <div className="max-w-2xl mx-auto mb-14 text-center">
             <p className="text-sm font-medium uppercase tracking-widest text-primary mb-2">Why LuxeCircle</p>
-            <h2 className="text-3xl font-bold sm:text-4xl">Goa real estate intelligence, not brokerage noise</h2>
+            <h2 className="text-3xl font-bold sm:text-4xl">Cross-border real estate intelligence, not brokerage noise</h2>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {WHY_LUXECIRCLE.map((item, i) => {
@@ -49,7 +60,7 @@ export default function Home() {
         <div className="container px-4">
           <div className="max-w-2xl mx-auto mb-12 text-center">
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">Find Your Investment</h2>
-            <p className="mt-4 text-muted-foreground">Browse our AI-vetted collection of premium Goa listings</p>
+            <p className="mt-4 text-muted-foreground">Browse our AI-vetted collection across India and Sri Lanka</p>
           </div>
           <div className="max-w-4xl mx-auto">
             <div className="p-4 space-y-4 border rounded-lg">
@@ -59,33 +70,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-12 bg-muted md:py-24">
-        <div className="container px-4">
-          <div className="flex items-center justify-between mb-12">
-            <div>
-              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">AI-Recommended Listings</h2>
-              <p className="mt-2 text-muted-foreground">Projects selected by AI-assisted vetting for yield, risk visibility, and resale potential</p>
-            </div>
-            <div className="hidden sm:flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full">
-              <Brain className="w-4 h-4 text-primary" />
-              <span className="text-sm font-medium text-primary">AI Curated</span>
-            </div>
-          </div>
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {allListingItems().map((item) => (
-              <ListingCard key={item.href} item={item} />
-            ))}
-          </div>
-          <div className="mt-12 text-center">
-            <Link href="/listings">
-              <Button variant="outline" size="lg" className="gap-2 bg-transparent">
-                View All Listings
-                <ArrowRight className="w-4 h-4" />
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
+      <FeaturedListings />
 
       <section className="py-16 md:py-24 luxe-gradient text-white">
         <div className="container px-4 text-center max-w-3xl mx-auto">

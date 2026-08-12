@@ -26,11 +26,11 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             <div>
               <h3 className="mb-4 text-sm font-semibold uppercase tracking-widest text-[hsl(38,65%,58%)]">Platform</h3>
               <ul className="space-y-2 text-sm text-white/70">
-                <li><Link href="/properties" className="hover:text-white">Properties</Link></li>
-                <li><Link href="/listings" className="hover:text-white">AI-Vetted Listings</Link></li>
-                <li><Link href="/projects/chapora-river" className="hover:text-white">Chapora River</Link></li>
+                <li><Link href="/india" className="hover:text-white">India · Goa</Link></li>
+                <li><Link href="/sri-lanka" className="hover:text-white">Sri Lanka</Link></li>
+                <li><Link href="/listings" className="hover:text-white">All Listings</Link></li>
+                <li><Link href="/projects/chapora-river" className="hover:text-white">Chapora Riverside</Link></li>
                 <li><Link href="/how-ai-vetting-works" className="hover:text-white">How AI Vetting Works</Link></li>
-                <li><Link href="/investment-thesis" className="hover:text-white">Investment Thesis</Link></li>
               </ul>
             </div>
             <div>
@@ -42,7 +42,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
           <div className="pt-10 mt-10 text-sm text-center text-white/50 border-t border-white/10">
-            © {new Date().getFullYear()} {BRAND.name}. Curated investment-grade Goa listings.
+            © {new Date().getFullYear()} {BRAND.name}. Curated real estate across India & Sri Lanka.
           </div>
         </div>
       </footer>

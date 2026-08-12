@@ -1,13 +1,16 @@
 export type AiVettingStatus = "Vetted" | "Under Review" | "Flagged"
 export type YieldPotential = "High" | "Moderate" | "Emerging"
 export type ResalePotential = "Strong" | "Stable" | "Early-Stage"
+export type CountrySlug = "india" | "sri-lanka"
 
 export type ProjectProduct = {
   id: string
   slug: string
   name: string
   type: "Studio" | "1BHK"
+  sqft: number
   startingPrice: number
+  pricePerSqFt: number
   estimatedRentalYield: string
   viewType: string
   description: string
@@ -23,6 +26,9 @@ export type InvestmentProject = {
   slug: string
   name: string
   formerName?: string
+  country: CountrySlug
+  region: string
+  market: string
   tagline: string
   location: string
   positioning: string
@@ -32,12 +38,16 @@ export type InvestmentProject = {
   viewType: string
   productTypes: string[]
   startingPrice: number
+  pricePerSqFt: number
+  marketPricePerSqFt: number
+  completionTimeline: string
   estimatedRentalYield: string
   amenityScore: number
   aiVettingStatus: AiVettingStatus
   rentalPotential: YieldPotential
   resalePotential: ResalePotential
   locationGrowthScore: string
+  keyHighlights: string[]
   amenities: ProjectAmenity[]
   products: ProjectProduct[]
   investmentSnapshot: { buyerTypes: string[]; amenityLevel: string }
@@ -57,9 +67,9 @@ export type InvestmentProject = {
 
 export const BRAND = {
   name: "LuxeCircle",
-  tagline: "Goa's new-age real estate investment layer.",
-  heroHeadline: "AI-vetted Goa real estate for investors who care about ROI, not just views.",
-  subHeadline: "Curated properties. Verified risks. ROI-led decisions.",
+  tagline: "AI-vetted real estate across India & Sri Lanka.",
+  heroHeadline: "Curated property intelligence for investors and lifestyle buyers across borders.",
+  subHeadline: "India · Sri Lanka · Verified risks · ROI-led decisions · Retirement & growth portfolios.",
   whatsapp: "919876543210",
   email: "invest@luxecircle.com",
 }
@@ -104,77 +114,102 @@ const IMG = {
 export const CHAPORA_RIVER: InvestmentProject = {
   id: "luxecircle-chapora-river",
   slug: "chapora-river",
-  name: "LuxeCircle - Chapora River",
+  name: "LuxeCircle · Chapora Riverside",
   formerName: "Sagrados",
-  tagline: "River-view apartments built for lifestyle, yield, and long-term Goa appreciation.",
-  location: "Chapora River, North Goa",
-  positioning: "River View Super Amenity Apartment Complex",
-  description: "LuxeCircle - Chapora River is a curated riverside apartment complex overlooking the Chapora River, designed for investors and lifestyle buyers targeting Goa's next premium high-yield destination.",
+  country: "india",
+  region: "Goa",
+  market: "Siolim, North Goa",
+  tagline: "Riverside luxury apartments in North Goa's fastest-developing hotspot — priced below market, delivered in months not years.",
+  location: "Siolim, North Goa · Chapora Riverside",
+  positioning: "Gated Riverside Luxury Apartment Society",
+  description: "LuxeCircle · Chapora Riverside is a gated luxury apartment society positioned almost on the Chapora riverfront in Siolim — North Goa's most rapidly developing corridor. With 15+ amenities including the only Olympic-size swimming pool in a gated society here, designated sunset decks per apartment, and premium finishes including bathtubs in every unit, this is a rare below-market entry in a supply-constrained micro-location.",
   heroImage: IMG.hero,
   gallery: [IMG.river, IMG.sunset, IMG.pool, IMG.interior, IMG.lifestyle],
   viewType: "Chapora River View",
   productTypes: ["Studio Apartments", "1BHK Apartments"],
-  startingPrice: 8500000,
+  pricePerSqFt: 13000,
+  marketPricePerSqFt: 18000,
+  completionTimeline: "9–12 months",
+  startingPrice: 5850000,
   estimatedRentalYield: "8.2% – 10.5% (estimated)",
-  amenityScore: 92,
+  amenityScore: 94,
   aiVettingStatus: "Vetted",
   rentalPotential: "High",
   resalePotential: "Strong",
-  locationGrowthScore: "High",
+  locationGrowthScore: "Very High",
+  keyHighlights: [
+    "Almost on the Chapora riverfront — direct riverside positioning with view scarcity",
+    "Located in Siolim, North Goa's hottest developing corridor",
+    "15+ amenities including the only Olympic-size swimming pool in a gated society in the area",
+    "Designated sunset deck space allocated for each apartment",
+    "Vast open spaces — landscaped gardens, GYM, pickleball court, SPA & restaurant",
+    "Bathtub fitted in every unit — a premium differentiator for short-stay ADR",
+    "Starting at ₹13,000/sq ft vs ₹18,000+ ongoing market rate in the micro-location",
+    "Project completion in 9–12 months — peers typically take years to deliver",
+  ],
   amenities: [
-    { name: "Sunset Lounge", description: "River-facing sunset decks designed for premium short-stay appeal." },
-    { name: "Swimming Pool", description: "Resort-grade pool infrastructure supporting lifestyle and rental marketing." },
+    { name: "Olympic-Size Swimming Pool", description: "The only Olympic-size pool in a gated society in the Siolim–Chapora corridor." },
+    { name: "Sunset Deck (Per Apartment)", description: "Designated sunset deck space for each unit — a rare amenity in Goa apartment supply." },
+    { name: "Landscaped Gardens", description: "Vast open green spaces with curated landscaping across the society." },
+    { name: "Fully Equipped GYM", description: "Resident fitness centre supporting wellness tourism and long-stay appeal." },
+    { name: "Pickleball Court", description: "Active lifestyle infrastructure aligned with premium short-stay demand." },
+    { name: "SPA & Wellness Centre", description: "On-site spa supporting premium guest experiences and ADR." },
+    { name: "Restaurant & F&B", description: "In-society dining for residents and short-stay guests." },
     { name: "Club House", description: "Community clubhouse for events, co-working, and guest experiences." },
-    { name: "Pickleball Court", description: "Active lifestyle amenity aligned with wellness tourism demand." },
-    { name: "Landscaped Common Areas", description: "Curated greens and walkways for premium arrival experience." },
-    { name: "Premium Arrival Experience", description: "Designed entry sequence signaling boutique project positioning." },
-    { name: "Lifestyle Decks", description: "Elevated decks for river views, gatherings, and guest retention." },
-    { name: "River View Zones", description: "Dedicated river-view pockets maximizing scarcity-led pricing power." },
-    { name: "Community Spaces", description: "Shared zones supporting social stays and long-stay renters." },
-    { name: "Rental-friendly Layouts", description: "Formats optimized for operational efficiency and occupancy." },
+    { name: "Gated Society Security", description: "Controlled access with 24/7 security for investor and resident confidence." },
+    { name: "River View Zones", description: "Dedicated Chapora river-view pockets maximizing scarcity-led pricing power." },
+    { name: "Premium Arrival Experience", description: "Designed entry sequence signaling boutique luxury positioning." },
+    { name: "Bathtub in Every Unit", description: "Premium bathroom fit-out with bathtub — supports higher short-stay rates." },
+    { name: "Rental-Ready Layouts", description: "Formats optimized for operational efficiency and occupancy." },
+    { name: "Co-Working Lounge", description: "Shared workspace for digital nomads and long-stay renters." },
+    { name: "EV Charging Points", description: "Future-ready infrastructure for premium resident convenience." },
   ],
   products: [
     {
       id: "chapora-studio", slug: "studio", name: "Studio Apartment", type: "Studio",
-      startingPrice: 8500000, estimatedRentalYield: "9.0% – 11.2% (estimated)", viewType: "Chapora River View",
-      description: "Compact, rental-friendly studio units ideal for short-stay rentals, solo travellers, couples, and digital nomads.",
+      sqft: 450, pricePerSqFt: 13000, startingPrice: 5850000,
+      estimatedRentalYield: "9.0% – 11.2% (estimated)", viewType: "Chapora River View",
+      description: "Compact riverside studio with bathtub, sunset deck access, and full society amenity stack — ideal for short-stay operators and yield-focused investors.",
       investorProfile: ["Yield-focused investors", "Short-stay operators", "First-time Goa buyers"],
-      highlights: ["Lower entry ticket for Goa river-view exposure", "High occupancy potential in tourist corridors", "Efficient operating footprint for STR managers", "Strong amenity leverage from parent project"],
+      highlights: ["₹13,000/sq ft entry vs ₹18,000+ market", "450 sq ft with bathtub & sunset deck", "Fast 9–12 month possession timeline", "Olympic pool & 15+ society amenities"],
       image: IMG.interior,
     },
     {
       id: "chapora-1bhk", slug: "1bhk", name: "1BHK Apartment", type: "1BHK",
-      startingPrice: 12500000, estimatedRentalYield: "7.8% – 9.8% (estimated)", viewType: "Chapora River View",
-      description: "Larger lifestyle units ideal for couples, small families, and long-stay renters seeking premium river-view living.",
+      sqft: 650, pricePerSqFt: 13000, startingPrice: 8450000,
+      estimatedRentalYield: "7.8% – 9.8% (estimated)", viewType: "Chapora River View",
+      description: "Spacious 1BHK with Chapora river views, bathtub, and designated sunset deck — built for couples, families, and premium long-stay renters.",
       investorProfile: ["Lifestyle buyers", "Premium STR operators", "Long-hold appreciation investors"],
-      highlights: ["Higher ADR potential vs studio formats", "Strong appeal for long-stay and family segments", "Better resale narrative in premium Goa supply", "River-view scarcity supports pricing power"],
+      highlights: ["650 sq ft at below-market ₹13,000/sq ft", "Higher ADR potential vs studio formats", "Bathtub + sunset deck in every unit", "Siolim growth corridor appreciation upside"],
       image: IMG.lifestyle,
     },
   ],
-  investmentSnapshot: { buyerTypes: ["Investor", "Lifestyle Buyer", "Rental Yield Buyer"], amenityLevel: "Super Amenity Project" },
+  investmentSnapshot: { buyerTypes: ["Investor", "Lifestyle Buyer", "Rental Yield Buyer"], amenityLevel: "15+ Amenity Gated Society" },
   whyThisProject: [
-    "River-facing location advantage with view scarcity in North Goa",
-    "Amenity-heavy positioning supports premium short-stay ADR",
-    "Studio and 1BHK formats are easier to rent, operate, and resell",
-    "High appeal for tourists, digital nomads, and long-stay visitors",
-    "Lifestyle + investment combination backed by market-backed analysis",
-    "AI-assisted vetting improves risk visibility before capital deployment",
+    "Almost on the Chapora riverfront — one of the last riverside parcels in Siolim",
+    "Siolim is North Goa's fastest-developing hotspot with infrastructure momentum",
+    "Only Olympic-size swimming pool in a gated society in this micro-market",
+    "Designated sunset deck per apartment — rare in comparable supply",
+    "15+ amenities including SPA, restaurant, pickleball, gym, and vast gardens",
+    "Bathtub in every unit supports premium short-stay pricing",
+    "₹13,000/sq ft entry vs ₹18,000+ prevailing market rate — ~28% pricing advantage",
+    "9–12 month completion vs multi-year timelines for peer projects",
   ],
   aiAnalysis: {
-    marketComparison: "Pricing aligns within +4% of AI-adjusted North Goa river-view comps",
+    marketComparison: "Entry at ₹13,000/sq ft vs ₹18,000+ AI-adjusted comps — ~28% below ongoing market",
     rentalYieldEstimate: "8.2% – 10.5% gross (estimated, market-backed)",
-    amenityScore: 92, locationScore: 88,
+    amenityScore: 94, locationScore: 91,
     irregularityCheck: "No critical title flags detected in AI-assisted review",
-    pricingBenchmark: "Fair-to-attractive vs comparable amenity-rich projects",
-    roiPotential: "Strong medium-term ROI potential with yield-led entry",
-    riskFlags: ["Tourism seasonality", "Regulatory monitoring advised", "Completion timeline verification"],
+    pricingBenchmark: "Significantly below comparable amenity-rich projects in Siolim",
+    roiPotential: "Strong medium-term ROI — pricing advantage + fast possession + amenity depth",
+    riskFlags: ["Tourism seasonality", "Regulatory monitoring advised", "Verify RERA approvals on enquiry"],
   },
   locationIntelligence: [
-    "River-view scarcity supports premium positioning vs inland supply",
-    "Proximity to North Goa lifestyle zones and coastal demand corridors",
-    "Tourism-led short-stay demand with growing digital nomad segment",
-    "Hybrid appeal for weekend investors and long-stay residents",
-    "Long-term appreciation possibilities in curated amenity projects",
+    "Siolim–Chapora corridor is North Goa's highest-growth micro-market",
+    "Riverfront scarcity supports premium positioning vs inland supply",
+    "Proximity to Assagao, Vagator, and Morjim lifestyle demand zones",
+    "Growing digital nomad and long-stay rental segment",
+    "Infrastructure upgrades accelerating North Goa development pipeline",
   ],
 }
 
@@ -182,6 +217,14 @@ export const PROJECTS: InvestmentProject[] = [CHAPORA_RIVER]
 
 export function getProjectBySlug(slug: string) {
   return PROJECTS.find((p) => p.slug === slug)
+}
+
+export function getProjectsByCountry(country: CountrySlug) {
+  return PROJECTS.filter((p) => p.country === country)
+}
+
+export function formatPricePerSqFt(price: number) {
+  return `₹${price.toLocaleString("en-IN")}/sq ft`
 }
 
 export function getProduct(projectSlug: string, productSlug: string) {
