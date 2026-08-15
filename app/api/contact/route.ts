@@ -3,13 +3,15 @@ import { z } from "zod"
 import nodemailer from "nodemailer"
 import { prisma } from "@/lib/db"
 import { BRAND } from "@/lib/luxecircle-data"
+import { clientKey, rateLimit } from "@/lib/server/rate-limit"
 
 const schema = z.object({
-  name: z.string().min(2).max(120),
-  email: z.string().email().max(200),
-  phone: z.string().min(7).max(40),
-  interest: z.string().min(2).max(80),
-  message: z.string().max(2000).optional().nullable(),
+  name: z.string().trim().min(2).max(120),
+  email: z.string().trim().email().max(200),
+  phone: z.string().trim().min(7).max(40),
+  interest: z.string().trim().min(2).max(80),
+  message: z.string().trim().max(2000).optional().nullable(),
+  company_website: z.string().optional().nullable(),
 })
 
 async function notifyInbox(lead: z.infer<typeof schema>) {
@@ -39,9 +41,22 @@ async function notifyInbox(lead: z.infer<typeof schema>) {
 }
 
 export async function POST(req: Request) {
+  const limited = rateLimit(`contact:${clientKey(req)}`, 8, 10 * 60 * 1000)
+  if (!limited.ok) {
+    return NextResponse.json(
+      { error: "Too many enquiries. Please try again shortly." },
+      { status: 429, headers: { "Retry-After": String("retryAfter" in limited ? limited.retryAfter : 60) } },
+    )
+  }
+
   try {
     const lead = schema.parse(await req.json())
 
+    if (lead.company_website) {
+      return NextResponse.json({ ok: true })
+    }
+
+    let stored = false
     try {
       await prisma.lead.create({
         data: {
@@ -53,9 +68,9 @@ export async function POST(req: Request) {
           source: "website",
         },
       })
+      stored = true
     } catch (dbErr) {
       console.error("Lead DB write failed", dbErr)
-      // Still accept the enquiry if mail works; client can fall back to WhatsApp
     }
 
     try {
@@ -66,6 +81,7 @@ export async function POST(req: Request) {
 
     return NextResponse.json({
       ok: true,
+      stored,
       whatsapp: process.env.NEXT_PUBLIC_BRAND_WHATSAPP || BRAND.whatsapp,
     })
   } catch (err) {

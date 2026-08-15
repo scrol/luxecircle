@@ -23,6 +23,7 @@ export function ContactForm() {
       phone: String(fd.get("phone") || ""),
       interest: String(fd.get("interest") || ""),
       message: String(fd.get("message") || "") || null,
+      company_website: String(fd.get("company_website") || ""),
     }
 
     try {
@@ -32,6 +33,10 @@ export function ContactForm() {
         body: JSON.stringify(payload),
       })
       const data = await res.json().catch(() => ({}))
+      if (res.status === 429) {
+        toast.error(data.error || "Too many enquiries. Please try again shortly.")
+        return
+      }
       if (!res.ok) throw new Error(data.error || "Failed")
 
       toast.success("Enquiry received. Opening WhatsApp to continue the conversation.")
@@ -48,7 +53,11 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+    <form onSubmit={handleSubmit} className="relative space-y-4" noValidate>
+      <div className="absolute left-[-10000px] h-0 w-0 overflow-hidden" aria-hidden="true">
+        <label htmlFor="company_website">Company website</label>
+        <input id="company_website" name="company_website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
       <div>
         <Label htmlFor="name">Name</Label>
         <Input id="name" name="name" required autoComplete="name" placeholder="Your name" className="rounded-sm" />

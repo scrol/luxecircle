@@ -1,7 +1,9 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
+import { BrandMark } from "@/components/luxecircle/ornaments"
 import { BRAND } from "@/lib/luxecircle-data"
+import { isFlushHeroPath } from "@/lib/nav"
 import { Menu, X } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -21,13 +23,7 @@ export function MainNav() {
   const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname()
   const isAdmin = pathname?.startsWith("/admin")
-  const overDarkHero =
-    !scrolled &&
-    !open &&
-    (pathname === "/" ||
-      pathname?.startsWith("/india") ||
-      pathname?.startsWith("/sri-lanka") ||
-      pathname?.startsWith("/projects/"))
+  const overDarkHero = !scrolled && !open && isFlushHeroPath(pathname)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -58,7 +54,8 @@ export function MainNav() {
         }`}
       >
         <div className="container flex h-16 items-center justify-between px-4 md:h-20">
-          <Link href="/" className="group flex items-baseline gap-2" aria-label={`${BRAND.name} home`}>
+          <Link href="/" className="group flex items-center gap-2.5" aria-label={`${BRAND.name} home`}>
+            <BrandMark light={Boolean(overDarkHero)} className="h-8 w-8" />
             <span
               className={`font-display text-2xl tracking-tight md:text-[1.75rem] ${
                 overDarkHero ? "text-white" : "text-foreground"

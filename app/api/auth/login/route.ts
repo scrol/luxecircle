@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { z } from "zod"
 import { authenticateAdmin, createSessionToken, sessionCookieOptions } from "@/lib/server/auth"
+import { clientKey, rateLimit } from "@/lib/server/rate-limit"
 
 const schema = z.object({
   email: z.string().email(),
@@ -8,6 +9,14 @@ const schema = z.object({
 })
 
 export async function POST(req: Request) {
+  const limited = rateLimit(`login:${clientKey(req)}`, 8, 15 * 60 * 1000)
+  if (!limited.ok) {
+    return NextResponse.json(
+      { error: "Too many attempts. Try again later." },
+      { status: 429, headers: { "Retry-After": String("retryAfter" in limited ? limited.retryAfter : 60) } },
+    )
+  }
+
   try {
     const body = schema.parse(await req.json())
     const user = await authenticateAdmin(body.email, body.password)

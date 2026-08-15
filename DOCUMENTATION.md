@@ -184,7 +184,7 @@ vercel --prod          # until GitHub integration is connected
 vercel domains inspect luxecircle.in
 ```
 
-Milestone tag (pre multi-country): `milestone/luxecircle-v1`
+Milestone restore points: see **[VERSIONS.md](./VERSIONS.md)**. Current: `milestone/luxecircle-v2`. Legacy: `milestone/luxecircle-v1`.
 
 ---
 

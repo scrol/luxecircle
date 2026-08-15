@@ -28,4 +28,4 @@ npm run dev
 - **SEO:** metadata, `sitemap.xml`, `robots.txt`, privacy & terms
 - **UI:** brand-led hero, Fraunces + Manrope, full-bleed markets, motion on hero
 
-Full reference: **[DOCUMENTATION.md](./DOCUMENTATION.md)**
+Full reference: **[DOCUMENTATION.md](./DOCUMENTATION.md)** · Restore points: **[VERSIONS.md](./VERSIONS.md)**

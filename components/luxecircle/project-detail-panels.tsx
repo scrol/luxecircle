@@ -6,6 +6,7 @@ import { Progress } from "@/components/ui/progress"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import type { ProjectListingDetail } from "@/lib/project-detail-data"
 import { BRAND, formatPriceINR, formatPricePerSqFt, whatsappLink, type InvestmentProject } from "@/lib/luxecircle-data"
+import { TONE, IconWell, type IconTone } from "@/components/luxecircle/ornaments"
 import { cn } from "@/lib/utils"
 import {
   ArrowUpRight,
@@ -34,45 +35,7 @@ import {
 } from "lucide-react"
 import Link from "next/link"
 
-const TONE = {
-  brass: {
-    icon: "bg-[hsl(36,45%,92%)] text-[hsl(36,40%,32%)] ring-[hsl(36,35%,80%)]",
-    soft: "from-[hsl(36,50%,97%)] to-white border-[hsl(36,30%,88%)]",
-    chip: "bg-[hsl(36,40%,42%)] text-white",
-  },
-  sky: {
-    icon: "bg-sky-100 text-sky-700 ring-sky-200",
-    soft: "from-sky-50 to-white border-sky-100",
-    chip: "bg-sky-600 text-white",
-  },
-  emerald: {
-    icon: "bg-emerald-100 text-emerald-700 ring-emerald-200",
-    soft: "from-emerald-50 to-white border-emerald-100",
-    chip: "bg-emerald-600 text-white",
-  },
-  amber: {
-    icon: "bg-amber-100 text-amber-700 ring-amber-200",
-    soft: "from-amber-50 to-white border-amber-100",
-    chip: "bg-amber-600 text-white",
-  },
-  indigo: {
-    icon: "bg-indigo-100 text-indigo-700 ring-indigo-200",
-    soft: "from-indigo-50 to-white border-indigo-100",
-    chip: "bg-indigo-600 text-white",
-  },
-  rose: {
-    icon: "bg-orange-100 text-orange-700 ring-orange-200",
-    soft: "from-orange-50 to-white border-orange-100",
-    chip: "bg-orange-600 text-white",
-  },
-  slate: {
-    icon: "bg-slate-100 text-slate-700 ring-slate-200",
-    soft: "from-slate-50 to-white border-slate-200",
-    chip: "bg-slate-700 text-white",
-  },
-} as const
-
-type Tone = keyof typeof TONE
+type Tone = IconTone
 
 function Panel({
   children,
@@ -94,30 +57,6 @@ function Panel({
       <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-white/50 blur-2xl" />
       <div className="relative">{children}</div>
     </div>
-  )
-}
-
-function IconWell({
-  icon: Icon,
-  tone = "brass",
-  size = "md",
-}: {
-  icon: React.ComponentType<{ className?: string }>
-  tone?: Tone
-  size?: "sm" | "md" | "lg"
-}) {
-  return (
-    <span
-      className={cn(
-        "inline-flex shrink-0 items-center justify-center rounded-xl ring-1 ring-inset",
-        TONE[tone].icon,
-        size === "sm" && "h-8 w-8",
-        size === "md" && "h-10 w-10",
-        size === "lg" && "h-12 w-12",
-      )}
-    >
-      <Icon className={cn(size === "sm" && "h-4 w-4", size === "md" && "h-5 w-5", size === "lg" && "h-6 w-6")} />
-    </span>
   )
 }
 

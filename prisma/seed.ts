@@ -54,16 +54,15 @@ async function main() {
     update: { name, passwordHash },
   })
 
-  for (const project of PROJECTS) {
-    const row = toRow(project)
-    await prisma.project.upsert({
-      where: { id: project.id },
-      create: row,
-      update: row,
-    })
+  const projectCount = await prisma.project.count()
+  if (projectCount === 0) {
+    for (const project of PROJECTS) {
+      await prisma.project.create({ data: toRow(project) })
+    }
+    console.log(`Seeded ${PROJECTS.length} project(s) and admin ${email}`)
+  } else {
+    console.log(`Skipped project seed (${projectCount} already in database). Admin ${email} upserted.`)
   }
-
-  console.log(`Seeded ${PROJECTS.length} project(s) and admin ${email}`)
 }
 
 main()

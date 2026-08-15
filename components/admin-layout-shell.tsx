@@ -9,6 +9,7 @@ import { BRAND } from "@/lib/luxecircle-data"
 const NAV = [
   { href: "/admin", label: "Dashboard", exact: true },
   { href: "/admin/projects", label: "Projects" },
+  { href: "/admin/leads", label: "Enquiries" },
   { href: "/admin/projects/new", label: "Add project" },
 ]
 

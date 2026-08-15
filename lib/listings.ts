@@ -1,5 +1,5 @@
 import { getCountryLabel } from "@/lib/countries-data"
-import { CHAPORA_RIVER, PROJECTS, type CountrySlug, type InvestmentProject, type ProjectProduct } from "@/lib/luxecircle-data"
+import { PROJECTS, type CountrySlug, type InvestmentProject, type ProjectProduct } from "@/lib/luxecircle-data"
 import type { ListingCardItem } from "@/components/luxecircle/listing-card"
 
 export function projectToListing(project: InvestmentProject): ListingCardItem {
@@ -16,16 +16,16 @@ export function projectToListing(project: InvestmentProject): ListingCardItem {
     pricePerSqFt: project.pricePerSqFt,
     yieldLabel: project.estimatedRentalYield,
     amenityScore: project.amenityScore,
-    aiScore: project.aiAnalysis.amenityScore,
+    aiScore: project.aiAnalysis?.amenityScore ?? project.amenityScore ?? 0,
     status: project.aiVettingStatus,
     meta: `${project.market} · ${project.viewType}`,
     appreciation: `From ${formatSqFt(project.pricePerSqFt)} · ${project.completionTimeline} possession`,
   }
 }
 
-export function productToListing(product: ProjectProduct, project = CHAPORA_RIVER): ListingCardItem {
+export function productToListing(product: ProjectProduct, project: InvestmentProject): ListingCardItem {
   return {
-    href: `/projects/chapora-river/${product.slug}`,
+    href: `/projects/${project.slug}/${product.slug}`,
     title: `${project.name} · ${product.name}`,
     description: product.description,
     image: product.image,
@@ -50,11 +50,35 @@ function formatSqFt(n: number) {
 
 export function allListingItems(country?: CountrySlug, projectsSource: InvestmentProject[] = PROJECTS): ListingCardItem[] {
   const projects = country ? projectsSource.filter((p) => p.country === country) : projectsSource
-  const items = projects.flatMap((p) => [
+  return projects.flatMap((p) => [
     projectToListing(p),
-    ...p.products.map((prod) => productToListing(prod, p)),
+    ...(p.products || []).map((prod) => productToListing(prod, p)),
   ])
-  return items
+}
+
+export function listingLocations(projects: InvestmentProject[]) {
+  const set = new Set<string>()
+  for (const p of projects) {
+    if (p.market) set.add(p.market)
+    if (p.region) set.add(p.region)
+    if (p.location) {
+      for (const part of p.location.split(/[·,]/)) {
+        const t = part.trim()
+        if (t.length > 2) set.add(t)
+      }
+    }
+  }
+  return Array.from(set).sort()
+}
+
+export function listingTypes(projects: InvestmentProject[]) {
+  const set = new Set<string>(["Apartment"])
+  for (const p of projects) {
+    for (const prod of p.products || []) {
+      if (prod.type) set.add(prod.type)
+    }
+  }
+  return Array.from(set).sort()
 }
 
 export function filterListings(
@@ -67,10 +91,19 @@ export function filterListings(
     }
     if (filters.search) {
       const q = filters.search.toLowerCase()
-      if (!`${item.title} ${item.description} ${item.location} ${item.countryLabel}`.toLowerCase().includes(q)) return false
+      if (!`${item.title} ${item.description} ${item.location} ${item.countryLabel} ${item.meta}`.toLowerCase().includes(q)) {
+        return false
+      }
     }
     if (filters.location && filters.location !== "all") {
-      if (!item.location.toLowerCase().includes(filters.location.toLowerCase())) return false
+      const loc = filters.location.toLowerCase()
+      if (
+        !item.location.toLowerCase().includes(loc) &&
+        !item.meta.toLowerCase().includes(loc) &&
+        !item.title.toLowerCase().includes(loc)
+      ) {
+        return false
+      }
     }
     if (filters.type && filters.type !== "all") {
       if (item.type !== filters.type && !item.meta.toLowerCase().includes(filters.type.toLowerCase())) return false
